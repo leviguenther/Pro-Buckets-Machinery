@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Excavators For Sale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .auth-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .auth-section h2 {
+            margin-bottom: 1rem;
+            color: #1a2a6c;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #1a2a6c;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #b21f1f;
+        }
+
+        .logout-btn {
+            background-color: #e74c3c;
+            margin-top: 1rem;
+        }
+
+        .listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .listing-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .listing-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .listing-info {
+            padding: 1rem;
+        }
+
+        .listing-info h3 {
+            margin-bottom: 0.5rem;
+            color: #1a2a6c;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #b21f1f;
+            font-weight: bold;
+        }
+
+        .seller {
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 0.5rem;
+        }
+
+        .add-listing-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .login-prompt {
+            text-align: center;
+            font-style: italic;
+            color: #e74c3c;
+            margin: 1rem 0;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .listings {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mini Excavators For Sale</h1>
+        <p>Buy & Sell Used Mini Excavators – Trusted Listings</p>
+    </header>
+
+    <nav>
+        <a href="#" id="home-link">Home</a>
+        <a href="#" id="login-link">Login (jeriah)</a>
+        <a href="#" id="sell-link" class="hidden">Sell Excavator</a>
+        <a href="#" id="logout-link" class="hidden">Logout</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Login Section -->
+        <div id="auth-section" class="auth-section">
+            <h2>Login to Sell</h2>
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="jeriah" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="1234" required>
+                </div>
+                <button type="submit">Login</button>
+                <p class="login-prompt">Use: <strong>jeriah</strong> / <strong>1234</strong></p>
+            </form>
+        </div>
+
+        <!-- Add Listing Form (Only visible after login) -->
+        <div id="add-listing-section" class="add-listing-form hidden">
+            <h2>Add Your Excavator</h2>
+            <form id="listing-form">
+                <div class="form-group">
+                    <label for="excavator-name">Model Name</label>
+                    <input type="text" id="excavator-name" placeholder="e.g. Bobcat E35" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price ($)</label>
+                    <input type="number" id="price" min="1" placeholder="35000" required>
+                </div>
+                <div class="form-group">
+                    <label for="image-url">Image URL</label>
+                    <input type="text" id="image-url" placeholder="https://example.com/excavator.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description (Optional)</label>
+                    <textarea id="description" rows="3" placeholder="2019 model, low hours, excellent condition..."></textarea>
+                </div>
+                <button type="submit">Add Listing</button>
+            </form>
+        </div>
+
+        <!-- Listings Grid (Visible to everyone) -->
+        <div id="listings-container" class="listings">
+            <!-- Sample Listings -->
+            <div class="listing-card">
+                <img src="https://images.unsplash.com/photo-1581092583528-7f2c2b9f8d9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bobcat E35" class="listing-img">
+                <div class="listing-info">
+                    <h3>Bobcat E35</h3>
+                    <p class="price">$32,500</p>
+                    <p class="seller">Sold by: jeriah</p>
+                </div>
+            </div>
+
+            <div class="listing-card">
+                <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kubota KX040" class="listing-img">
+                <div class="listing-info">
+                    <h3>Kubota KX040</h3>
+                    <p class="price">$38,900</p>
+                    <p class="seller">Sold by: jeriah</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Mini Excavators For Sale. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Hardcoded login (for demo - works on GitHub Pages)
+        const CORRECT_USERNAME = 'jeriah';
+        const CORRECT_PASSWORD = '1234';
+
+        let isLoggedIn = false;
+
+        const authSection = document.getElementById('auth-section');
+        const addListingSection = document.getElementById('add-listing-section');
+        const listingsContainer = document.getElementById('listings-container');
+        const authForm = document.getElementById('auth-form');
+        const loginLink = document.getElementById('login-link');
+        const sellLink = document.getElementById('sell-link');
+        const logoutLink = document.getElementById('logout-link');
+        const homeLink = document.getElementById('home-link');
+
+        // Check if already logged in (using localStorage)
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            isLoggedIn = true;
+            showLoggedInState();
+        }
+
+        // Handle Login
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (username === CORRECT_USERNAME && password === CORRECT_PASSWORD) {
+                isLoggedIn = true;
+                localStorage.setItem('isLoggedIn', 'true');
+                showLoggedInState();
+                authForm.reset();
+            } else {
+                alert('Incorrect username or password.');
+            }
+        });
+
+        function showLoggedInState() {
+            authSection.classList.add('hidden');
+            addListingSection.classList.remove('hidden');
+            loginLink.classList.add('hidden');
+            sellLink.classList.remove('hidden');
+            logoutLink.classList.remove('hidden');
+        }
+
+        // Logout
+        logoutLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLoggedIn = false;
+            localStorage.removeItem('isLoggedIn');
+            authSection.classList.remove('hidden');
+            addListingSection.classList.add('hidden');
+            loginLink.classList.remove('hidden');
+            sellLink.classList.add('hidden');
+            logoutLink.classList.add('hidden');
+        });
+
+        // Add New Listing
+        document.getElementById('listing-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('excavator-name').value.trim();
+            const price = document.getElementById('price').value;
+            const imageUrl = document.getElementById('image-url').value.trim();
+            const description = document.getElementById('description').value.trim();
+
+            const newListing = document.createElement('div');
+            newListing.className = 'listing-card';
+            newListing.innerHTML = `
+                <img src="${imageUrl}" alt="${name}" class="listing-img" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                <div class="listing-info">
+                    <h3>${name}</h3>
+                    <p class="price">$${parseInt(price).toLocaleString()}</p>
+                    <p class="seller">Sold by: jeriah</p>
+                    ${description ? `<p style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">${description}</p>` : ''}
+                </div>
+            `;
+
+            listingsContainer.appendChild(newListing);
+            e.target.reset();
+            alert('Excavator listed successfully!');
+        });
+
+        // Navigation
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo(0, 0);
+        });
+
+        sellLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            addListingSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
